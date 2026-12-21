@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{% assign series = site.data.series | where: "id", page.series | first %}
+{% assign eps = site.posts | where: "series", page.series | sort: "episode" %}
+<article class="post">
+  <div class="crumb"><a href="{{ series.url | relative_url }}">{{ series.title }}</a> · 第 {{ page.episode }} 集</div>
+  <h1>{{ page.title }}</h1>
+
+  {% if page.youtube and page.youtube != "" %}
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}" title="{{ page.title }}" allowfullscreen loading="lazy"></iframe></div>
+  {% else %}
+  <div class="video-soon">影片即将上线，先看下面的图文版也能跟着做。</div>
+  {% endif %}
+
+  {% if page.colab or page.chat %}
+  <div class="kit">
+    <h2>本集素材</h2>
+    <div class="btns">
+      {% if page.colab %}
+      <a class="btn" href="https://colab.research.google.com/github/{{ site.github_user }}/{{ site.github_repo }}/blob/{{ site.github_branch }}/{{ page.colab }}" target="_blank" rel="noopener">在 Colab 中打开</a>
+      <a class="btn ghost" href="{{ page.colab | prepend: '/' | relative_url }}" download>下载 notebook</a>
+      {% endif %}
+      {% if page.chat %}
+      <a class="btn ghost" href="{{ page.chat | relative_url }}" target="_blank" rel="noopener">打开聊天测试台</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="content">
+{{ content }}
+  </div>
+
+  {% assign prev_ep = nil %}{% assign next_ep = nil %}{% assign found = false %}
+  {% for p in eps %}
+    {% if found and next_ep == nil %}{% assign next_ep = p %}{% endif %}
+    {% if p.url == page.url %}{% assign found = true %}{% endif %}
+    {% unless found %}{% assign prev_ep = p %}{% endunless %}
+  {% endfor %}
+  {% if prev_ep or next_ep %}
+  <nav class="pager">
+    {% if prev_ep %}<a href="{{ prev_ep.url | relative_url }}"><small>上一集</small>{{ prev_ep.title }}</a>{% endif %}
+    {% if next_ep %}<a class="next" href="{{ next_ep.url | relative_url }}"><small>下一集</small>{{ next_ep.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</article>

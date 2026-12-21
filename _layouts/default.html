@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title and page.title != "首页" %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | default: site.description }}">
+<link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/robot.png' | relative_url }}" alt="">{{ site.title }}</a>
+    <nav>
+      <a href="{{ '/' | relative_url }}">首页</a>
+      {% for s in site.data.series %}<a href="{{ s.url | relative_url }}">{{ s.title }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+{{ content }}
+</main>
+
+<footer class="foot">
+  <div class="wrap">{{ site.title }} · 本站与 Google、阿里巴巴、Ollama 无关，教学内容非赞助。</div>
+</footer>
+
+<script>
+{
+  // 给每个代码块加「复制」按钮
+  document.querySelectorAll('pre').forEach(pre => {
+    const b = document.createElement('button');
+    b.className = 'copy';
+    b.type = 'button';
+    b.textContent = '复制';
+    b.addEventListener('click', () => {
+      const code = pre.querySelector('code') || pre;
+      navigator.clipboard.writeText(code.innerText.replace(/\n$/, '')).then(() => {
+        b.textContent = '已复制';
+        setTimeout(() => { b.textContent = '复制'; }, 1500);
+      }).catch(() => {});
+    });
+    pre.appendChild(b);
+  });
+}
+</script>
+</body>
+</html>

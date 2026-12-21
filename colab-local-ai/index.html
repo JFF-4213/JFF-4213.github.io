@@ -1,0 +1,35 @@
+---
+layout: default
+title: 用 Colab 免费跑本地 AI
+series: colab-local-ai
+---
+{% assign series = site.data.series | where: "id", page.series | first %}
+{% assign eps = site.posts | where: "series", page.series | sort: "episode" %}
+<article class="post">
+  <div class="crumb"><a href="{{ '/' | relative_url }}">首页</a> · 系列</div>
+  <h1>{{ series.title }}</h1>
+  <p>{{ series.summary }}</p>
+
+  <div class="kit">
+    <h2>整个系列共用的素材</h2>
+    <div class="btns">
+      <a class="btn" href="https://colab.research.google.com/github/{{ site.github_user }}/{{ site.github_repo }}/blob/{{ site.github_branch }}/colab-local-ai/files/colab-local-ai.ipynb" target="_blank" rel="noopener">在 Colab 中打开 notebook</a>
+      <a class="btn ghost" href="{{ '/colab-local-ai/files/colab-local-ai.ipynb' | relative_url }}" download>下载 notebook</a>
+      <a class="btn ghost" href="{{ '/colab-local-ai/chat/' | relative_url }}" target="_blank" rel="noopener">打开聊天测试台</a>
+    </div>
+  </div>
+
+  <section class="series">
+    <h2>全部集数</h2>
+    <ol class="eps">
+      {% for pl in series.planned %}
+        {% assign hit = eps | where: "episode", pl.episode | first %}
+        {% if hit %}
+        <li><a href="{{ hit.url | relative_url }}"><span class="n">第 {{ pl.episode }} 集</span><span>{{ hit.title }}</span></a></li>
+        {% else %}
+        <li><span class="soon"><span class="n">第 {{ pl.episode }} 集</span><span>{{ pl.title }}</span><small>即将推出</small></span></li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </section>
+</article>

@@ -1,0 +1,20 @@
+# 系列清单。新开一个系列，就照格式在下面加一组。
+# planned 是还没发布的集数，会显示在系列页上「即将推出」；发布后不用删，网站会自动判断。
+
+- id: colab-local-ai
+  title: 用 Colab 免费跑本地 AI
+  summary: 不用买显卡，从开机、换模型、接到你的电脑、测出好坏，到让 AI 上网，6 集教会你。
+  url: /colab-local-ai/
+  planned:
+    - episode: 1
+      title: 不用买显卡！用 Colab 免费跑你的第一个 AI
+    - episode: 2
+      title: 16GB 能跑什么？换模型与挑模型
+    - episode: 3
+      title: 把 Colab 里的 AI 接到你的电脑
+    - episode: 4
+      title: 哪个模型最适合你？一键能力测试
+    - episode: 5
+      title: 让本地 AI 学会上网
+    - episode: 6
+      title: 进阶与省钱：用 A100 跑大模型

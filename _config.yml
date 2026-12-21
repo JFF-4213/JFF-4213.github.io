@@ -1,0 +1,19 @@
+# 网站设定。一般只会改 title 和 description。
+title: JFF AI 教学
+description: 用免费工具跑本地 AI 的图文教学与素材
+lang: zh-CN
+
+url: https://jff-4213.github.io
+baseurl: ""
+
+# 用来生成「在 Colab 中打开」的链接，改用户名或仓库名时要一起改
+github_user: JFF-4213
+github_repo: JFF-4213.github.io
+github_branch: main
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude:
+  - README.md

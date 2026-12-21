@@ -1,0 +1,29 @@
+---
+layout: default
+title: 首页
+---
+<section class="hero">
+  <div>
+    <h1>不用买显卡，<br>也能跑自己的 AI</h1>
+    <p>这里放 YouTube 教学影片的图文版和所有素材。代码可以一键复制，notebook 可以直接在 Colab 打开，跟着做就行。</p>
+    <div class="btns">
+      {% assign first_series = site.data.series | first %}
+      <a class="btn" href="{{ first_series.url | relative_url }}">从第一个系列开始</a>
+    </div>
+  </div>
+  <img src="{{ '/assets/robot.png' | relative_url }}" alt="橙色机器人吉祥物">
+</section>
+
+{% for s in site.data.series %}
+{% assign eps = site.posts | where: "series", s.id | sort: "episode" %}
+<section class="series">
+  <h2><a href="{{ s.url | relative_url }}">{{ s.title }}</a></h2>
+  <p>{{ s.summary }}</p>
+  <ol class="eps">
+    {% for p in eps %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">第 {{ p.episode }} 集</span><span>{{ p.title }}</span></a></li>
+    {% endfor %}
+  </ol>
+  {% if eps.size == 0 %}<p>第一集即将推出。</p>{% endif %}
+</section>
+{% endfor %}
