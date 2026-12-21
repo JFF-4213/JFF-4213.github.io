@@ -11,7 +11,7 @@
 | `_posts/` | 每一集的图文教学，一集一个文件 |
 | `_data/series.yml` | 系列清单，以及每个系列预计有哪几集 |
 | `colab-local-ai/` | 「用 Colab 免费跑本地 AI」系列的页面和素材 |
-| `colab-local-ai/files/` | 每一集专用的 notebook（`ep01.ipynb`、`ep02.ipynb`…），以及完整版 `colab-local-ai.ipynb` |
+| `colab-local-ai/files/` | 每一集的一键版 notebook（懒人包）。第 N 集的懒人包在第 N+1 集才公开，所以还没发布的不要先放上来 |
 | `colab-local-ai/chat/` | 聊天测试台网页 |
 | `assets/` | 网站样式和机器人图片 |
 
