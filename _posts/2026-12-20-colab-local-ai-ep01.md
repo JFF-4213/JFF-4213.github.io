@@ -6,7 +6,7 @@ episode: 1
 permalink: /colab-local-ai/ep01/
 summary: 用 Google Colab 的免费显卡，十分钟跑起开源 AI 模型千问 3.5，全程复制贴上，不用会写程序。
 youtube: ""
-colab: colab-local-ai/files/colab-local-ai.ipynb
+colab: colab-local-ai/files/ep01.ipynb
 ---
 
 这一集会在 Google Colab 上跑起开源 AI 模型「千问 3.5」（90 亿参数版本），还会教你看懂它跑得快不快。全程复制贴上，不用会写程序，免费的显卡就够用。
@@ -59,8 +59,7 @@ T4 有 16GB 显存，免费就能用。如果它说目前没有可用的显卡�
 | --- | --- | --- |
 | 第 2 格 | 检查显卡、安装 Ollama | `✅ GPU：Tesla T4` 和 `✅ Ollama 服务已启动` |
 | 第 3 格 | 下载模型（约 7GB）、热身 | `PROCESSOR` 那一栏显示 `100% GPU` |
-| 第 4 格 | 开隧道，第 3 集才用到 | 先不用管 |
-| 第 5 格 | AI 用三句话介绍自己 | 出现回答 |
+| 第 4 格 | AI 用三句话介绍自己 | 出现回答 |
 
 `PROCESSOR` 如果显示 CPU，代表模型太大放不下，第 2 集会教你怎么挑模型。
 
